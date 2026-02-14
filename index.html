@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Vaveeee 💕</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #ff9a9e, #fad0c4, #fbc2eb);
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 30px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 15px 40px rgba(255,105,180,0.3);
+    animation: bounceIn 1s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.name {
+    font-size: 32px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff4d6d, #ff0080, #ff4d6d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px pink; }
+    to { text-shadow: 0 0 25px hotpink; }
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+#yesBtn { background: #ff4d6d; color: white; }
+#noBtn { background: #ffd6e0; color: #ff4d6d; position: relative; }
+
+button:hover { transform: scale(1.15); }
+
+@keyframes bounceIn {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.particle {
+    position: absolute;
+    font-size: 16px;
+    pointer-events: none;
+    animation: romanticBlast 2s ease-out forwards;
+}
+
+@keyframes romanticBlast {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(1.5);
+        opacity: 0;
+    }
+}
+
+@keyframes gentleShake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-4px, 2px); }
+    50% { transform: translate(4px, -2px); }
+    75% { transform: translate(-3px, 2px); }
+    100% { transform: translate(0, 0); }
+}
+
+.shake {
+    animation: gentleShake 0.6s ease;
+}
+
+.roseBox {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+    border: 2px solid #ff4d6d;
+    box-shadow: 0 0 25px rgba(255, 77, 109, 0.4);
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #ff1e56;
+    animation: fadeInBox 1.5s ease forwards, glowBox 2s infinite alternate;
+}
+
+@keyframes fadeInBox {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glowBox {
+    from { box-shadow: 0 0 15px rgba(255, 77, 109, 0.4); }
+    to { box-shadow: 0 0 35px rgba(255, 20, 147, 0.7); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="page1">
+    <div class="name">Vaveeee 💕</div>
+    <h1>Happy Valentine's Day 💖</h1>
+
+    <p>
+    I didn’t buy you anything 😜  
+    But I made this cute little world just for you 💕  
+    Because you are my favorite human ✨
+    </p>
+
+    <h3>Will you be mine forever? 🥺💕</h3>
+
+    <button id="yesBtn" onclick="goToLovePage()">YESSS 😍</button>
+    <button id="noBtn" onmouseover="runAway()">No 😝</button>
+</div>
+
+<div class="card" id="page2" style="display:none;">
+    <h1>YAYYYYY Vaveeee 💕</h1>
+    <p>You clicked YES!!! I knew it 😌💖</p>
+
+    <div onclick="showWords()" style="font-size:60px; cursor:pointer;">💖</div>
+
+    <div id="hiddenWords" style="margin-top:20px; display:none; color:#ff4d6d;">
+        <p id="line1" style="display:none;">• You are my peace in chaos ☀️</p>
+        <p id="line2" style="display:none;">• My biggest comfort after a long day 💕</p>
+        <p id="line3" style="display:none;">• My favorite human in this world 🌍</p>
+        <p id="line4" style="display:none;">• The reason behind my stupid smile 😌</p>
+
+        <p id="finalLove" style="display:none; font-size:1.4rem; font-weight:bold;">
+            I LOVE YOU Vaveeee 💖💖💖
+        </p>
+
+        <div id="roseMessage" class="roseBox">
+            🌹 Happy 1st Valentine's Day Vaveeee 💕
+        </div>
+    </div>
+</div>
+
+<script>
+
+function runAway() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * 80 + "%";
+    btn.style.left = Math.random() * 80 + "%";
+}
+
+function goToLovePage() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+}
+
+function showWords() {
+
+    document.getElementById("hiddenWords").style.display = "block";
+
+    setTimeout(() => line1.style.display = "block", 500);
+    setTimeout(() => line2.style.display = "block", 1500);
+    setTimeout(() => line3.style.display = "block", 2500);
+    setTimeout(() => line4.style.display = "block", 3500);
+    setTimeout(() => finalLove.style.display = "block", 5000);
+    setTimeout(() => roseMessage.style.display = "block", 6500);
+    setTimeout(() => launchRomanticFireworks(), 7000);
+}
+
+function launchRomanticFireworks() {
+
+    document.body.classList.add("shake");
+    setTimeout(() => document.body.classList.remove("shake"), 600);
+
+    for (let i = 0; i < 5; i++) {
+
+        const centerX = Math.random() * window.innerWidth;
+        const centerY = Math.random() * (window.innerHeight / 2);
+
+        for (let j = 0; j < 30; j++) {
+
+            const particle = document.createElement("div");
+            particle.classList.add("particle");
+            particle.innerHTML = "💖";
+
+            particle.style.left = centerX + "px";
+            particle.style.top = centerY + "px";
+
+            const angle = Math.random() * 2 * Math.PI;
+            const distance = Math.random() * 120 + 40;
+
+            const moveX = Math.cos(angle) * distance + "px";
+            const moveY = Math.sin(angle) * distance + "px";
+
+            particle.style.setProperty("--x", moveX);
+            particle.style.setProperty("--y", moveY);
+
+            document.body.appendChild(particle);
+
+            setTimeout(() => particle.remove(), 2000);
+        }
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 400);
+
+</script>
+
+</body>
+</html>
